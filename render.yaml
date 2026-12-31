@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mind-battle
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_ACTIVE_ROOMS
+        value: '500'
+      - key: MAX_CONNECTIONS
+        value: '1000'
