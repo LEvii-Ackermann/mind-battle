@@ -2256,6 +2256,7 @@ button:disabled {
 .modal-panel {
   position: relative;
   width: min(540px, 100%);
+  min-width: 0;
   max-height: min(88dvh, 760px);
   overflow-y: auto;
   background: var(--bg-elevated);
@@ -2264,6 +2265,51 @@ button:disabled {
   padding: 28px 28px 24px;
   box-shadow: var(--shadow-panel);
   animation: modal-enter 0.26s var(--ease-out) both;
+}
+
+.rules-modal-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(680px, 100%);
+  max-height: min(760px, calc(100dvh - 36px));
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rules-modal-header {
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rules-modal-header > div,
+.rules-modal-header .eyebrow,
+.rules-modal-header h2 {
+  min-width: 0;
+}
+
+.rules-modal-header .btn-icon {
+  flex: 0 0 36px;
+}
+
+.rules-modal-scroll {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  padding: 18px 28px 22px;
+}
+
+.rules-modal-confirm {
+  width: calc(100% - 56px);
+  flex-shrink: 0;
+  margin: 0 28px 22px;
 }
 
 .modal-header {
@@ -2291,11 +2337,12 @@ button:disabled {
 
 .rules-metrics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .rule-metric-card {
+  min-width: 0;
   padding: 13px 14px;
   border-radius: var(--radius-md);
   background: var(--bg-well);
@@ -2324,10 +2371,12 @@ button:disabled {
 .rule-metric-card.is-exact strong { color: var(--success-text); }
 
 .rule-metric-card p {
+  min-width: 0;
   margin: 0;
   font-size: 12.5px;
   line-height: 1.5;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .rule-example {
@@ -2354,9 +2403,10 @@ button:disabled {
 
 .rule-example-row {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 54px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .rule-example-row > span {
@@ -2366,11 +2416,13 @@ button:disabled {
 
 .mini-tiles {
   display: flex;
-  gap: 6px;
+  min-width: 0;
+  gap: clamp(3px, 1vw, 6px);
 }
 
 .mini-tile {
-  width: 34px;
+  width: clamp(27px, 8vw, 34px);
+  flex: 0 0 auto;
   height: 36px;
   border-radius: 7px;
   display: grid;
@@ -2405,8 +2457,15 @@ button:disabled {
   color: var(--text-secondary);
 }
 
+.rule-example-result > span {
+  min-width: 0;
+  flex: 1 1 150px;
+  overflow-wrap: anywhere;
+}
+
 .rule-example-chips {
   display: flex;
+  flex: 0 0 auto;
   gap: 6px;
 }
 
@@ -2420,12 +2479,18 @@ button:disabled {
 
 .rules-bullets li {
   display: grid;
-  grid-template-columns: 6px 1fr;
+  grid-template-columns: 6px minmax(0, 1fr);
   align-items: start;
   gap: 10px;
+  min-width: 0;
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-secondary);
+}
+
+.rules-bullets li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .rules-bullets li::before {
@@ -2843,12 +2908,31 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 
-  .rules-metrics {
-    grid-template-columns: 1fr;
-  }
-
   .modal-panel {
     padding: 22px 18px 18px;
+  }
+
+  .rules-modal-panel {
+    padding: 0;
+  }
+
+  .rules-modal-header {
+    padding: 18px 18px 14px;
+  }
+
+  .rules-modal-scroll {
+    padding: 14px 18px 18px;
+  }
+
+  .rules-modal-confirm {
+    width: calc(100% - 36px);
+    margin: 0 18px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .rules-metrics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

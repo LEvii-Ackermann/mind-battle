@@ -12,6 +12,19 @@ import ResultScreen from './components/ResultScreen.jsx';
 
 const randomSecret = () => String(1000 + Math.floor(Math.random() * 9000));
 
+function readInitialInvite() {
+  const url = new URL(window.location.href);
+  const requested = url.searchParams.has('room');
+  const code = (url.searchParams.get('room') || '').trim().toUpperCase();
+  return {
+    requested,
+    code,
+    error: requested && !/^[A-Z0-9]{6}$/.test(code)
+      ? 'This invitation link has an invalid room code.'
+      : '',
+  };
+}
+
 function readInitialReduceMotion() {
   try {
     const saved = localStorage.getItem('mind-battle-reduce-motion');
@@ -24,12 +37,14 @@ function readInitialReduceMotion() {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState('home');
+  const [initialInvite] = useState(readInitialInvite);
+  const [screen, setScreen] = useState(() => initialInvite.requested ? 'friend' : 'home');
   const [how, setHow] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(readInitialReduceMotion);
   const [lobbyName, setLobbyName] = useState('');
-  const [joinCode, setJoinCode] = useState('');
+  const [joinCode, setJoinCode] = useState(initialInvite.code);
+  const [inviteError, setInviteError] = useState(initialInvite.error);
   const [cpuState, setCpuState] = useState(null);
   const [cpuThinking, setCpuThinking] = useState(false);
   const [deductions, setDeductions] = useState(['', '', '', '']);
@@ -44,11 +59,6 @@ export default function App() {
     }
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
   }, [reduceMotion]);
-
-  useEffect(() => {
-    const code = new URLSearchParams(window.location.search).get('room');
-    if (code) setJoinCode(code.toUpperCase());
-  }, []);
 
   useEffect(() => {
     if (room.state?.phase === 'lobby' || room.state?.phase === 'choosing') setScreen('lobby');
@@ -154,11 +164,12 @@ export default function App() {
       <FriendEntry
         lobbyName={lobbyName}
         joinCode={joinCode}
-        error={room.error}
+        error={inviteError || room.error}
         onChangeName={setLobbyName}
-        onChangeCode={(val) =>
-          setJoinCode(val.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6))
-        }
+        onChangeCode={(val) => {
+          setJoinCode(val.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
+          setInviteError('');
+        }}
         onCreate={() => room.request('create', { name: lobbyName.trim() })}
         onJoin={() => room.request('join', { name: lobbyName.trim(), code: joinCode })}
         onBack={() => setScreen('home')}

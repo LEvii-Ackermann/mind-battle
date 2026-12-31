@@ -24,8 +24,8 @@ export function HowToPlayModal({ onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <section className="modal-panel">
-        <div className="modal-header">
+      <section className="modal-panel rules-modal-panel">
+        <div className="modal-header rules-modal-header">
           <div>
             <p className="eyebrow">The rules</p>
             <h2 id="rules-title">How to play</h2>
@@ -35,7 +35,8 @@ export function HowToPlayModal({ onClose }) {
           </button>
         </div>
 
-        <div className="rules-section">
+        <div className="rules-modal-scroll">
+          <div className="rules-section">
           <div className="rules-metrics">
             <div className="rule-metric-card is-digits">
               <strong>
@@ -90,18 +91,19 @@ export function HowToPlayModal({ onClose }) {
 
           <ul className="rules-bullets">
             <li>
-              <strong>Valid numbers:</strong> Four digits from 1000 to 9999. The first digit cannot be 0, and digits may repeat.
+              <span><strong>Valid numbers:</strong> Four digits from 1000 to 9999. The first digit cannot be 0, and digits may repeat.</span>
             </li>
             <li>
-              <strong>Alternating turns:</strong> You and your opponent take turns guessing each other&apos;s secret number.
+              <span><strong>Alternating turns:</strong> You and your opponent take turns guessing each other&apos;s secret number.</span>
             </li>
             <li>
-              <strong>Final chance &amp; draws:</strong> Both players get equal guessing opportunities. If the first player solves first, the opponent gets one final guess—solving it results in a draw.
+              <span><strong>Final chance &amp; draws:</strong> Both players get equal guessing opportunities. If the first player solves first, the opponent gets one final guess—solving it results in a draw.</span>
             </li>
           </ul>
+          </div>
         </div>
 
-        <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={onClose}>
+        <button type="button" className="btn-primary rules-modal-confirm" onClick={onClose}>
           Got it
         </button>
       </section>

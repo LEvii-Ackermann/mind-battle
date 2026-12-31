@@ -7,6 +7,13 @@ function initials(name) {
   return trimmed ? trimmed[0].toUpperCase() : '?';
 }
 
+function invitationUrl(code) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('room', code);
+  url.hash = '';
+  return url.toString();
+}
+
 export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChangeCode, onCreate, onJoin, onBack }) {
   return (
     <main className="app-screen focus-screen">
@@ -90,7 +97,7 @@ export function WaitingRoom({ code, players, onLeave }) {
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedInvite, setCopiedInvite] = useState(false);
 
-  const invitation = `${window.location.origin}${window.location.pathname}?room=${code}`;
+  const invitation = invitationUrl(code);
 
   function copyCode() {
     navigator.clipboard?.writeText(code).catch(() => {});
