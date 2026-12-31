@@ -159,3 +159,36 @@ export function SettingsModal({ reduceMotion, onToggleReduceMotion, onClose }) {
     </div>
   );
 }
+
+export function LeaveRoomModal({ onCancel, onConfirm }) {
+  useEscapeClose(onCancel);
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="leave-room-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onCancel();
+      }}
+    >
+      <section className="modal-panel leave-room-modal">
+        <div className="modal-header">
+          <div>
+            <p className="eyebrow">Room in progress</p>
+            <h2 id="leave-room-title">Leave this room?</h2>
+          </div>
+          <button type="button" className="btn-icon" onClick={onCancel} aria-label="Cancel">
+            <X size={18} />
+          </button>
+        </div>
+        <p className="leave-room-copy">Leaving now will end the room for the other player.</p>
+        <div className="leave-room-actions">
+          <button type="button" className="btn-secondary" onClick={onCancel}>Stay</button>
+          <button type="button" className="btn-primary" onClick={onConfirm}>Leave room</button>
+        </div>
+      </section>
+    </div>
+  );
+}

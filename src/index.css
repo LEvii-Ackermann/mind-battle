@@ -803,6 +803,18 @@ button:disabled {
   color: var(--text-muted);
 }
 
+.home-notice {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
 .home-footer i {
   width: 3px;
   height: 3px;
@@ -2265,6 +2277,32 @@ button:disabled {
   padding: 28px 28px 24px;
   box-shadow: var(--shadow-panel);
   animation: modal-enter 0.26s var(--ease-out) both;
+}
+
+.leave-room-modal {
+  width: min(420px, 100%);
+  padding: 24px;
+}
+
+.leave-room-modal .modal-header {
+  margin-bottom: 12px;
+}
+
+.leave-room-modal .modal-header h2 {
+  font-size: 26px;
+}
+
+.leave-room-copy {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leave-room-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .rules-modal-panel {

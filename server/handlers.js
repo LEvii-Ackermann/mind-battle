@@ -44,9 +44,10 @@ export function registerHandlers(io, rooms) {
     on('guess', (data) => rooms.guess(session.token, data.guess, send));
     on('rematch', () => rooms.rematch(session.token, send));
     on('signal', (data) => rooms.signal(session.token, data, send));
-    on('leave', () => {
-      if (session.token) rooms.leave(session.token);
-      session.token = null;
+    on('leave', (data) => {
+      const token = data.token || session.token;
+      if (token) rooms.leave(token, session.token === token ? send : undefined);
+      if (session.token === token) session.token = null;
       return {};
     });
     socket.once('disconnect', () => {

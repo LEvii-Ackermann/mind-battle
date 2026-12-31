@@ -10,7 +10,7 @@ const CIPHER_ROWS = [
 
 const CIPHER_PEEK = ['7', '5', '2', '8'];
 
-export default function HomeScreen({ onPlayCpu, onPlayFriend, onOpenHow, onOpenSettings }) {
+export default function HomeScreen({ onPlayCpu, onPlayFriend, onOpenHow, onOpenSettings, notice }) {
   const [peekIndex, setPeekIndex] = useState(null);
 
   return (
@@ -130,6 +130,8 @@ export default function HomeScreen({ onPlayCpu, onPlayFriend, onOpenHow, onOpenS
           </div>
         </aside>
       </section>
+
+      {notice && <p className="home-notice" role="status">{notice}</p>}
 
       <footer className="home-footer">
         <span>1000–9999</span>

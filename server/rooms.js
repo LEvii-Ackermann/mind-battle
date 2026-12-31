@@ -68,8 +68,10 @@ export function createRooms({ graceMs = 30000, getIceServers, maxRooms = 500 } =
     return { room, seat, player };
   }
 
-  function leave(token, reason = 'Your opponent left the room.') {
-    const found = find(token);
+  function leave(token, reasonOrSender = 'Your opponent left the room.', sender) {
+    const reason = typeof reasonOrSender === 'string' ? reasonOrSender : 'Your opponent left the room.';
+    const currentSender = typeof reasonOrSender === 'function' ? reasonOrSender : sender;
+    const found = find(token, currentSender);
     if (!found) return;
     const { room, seat, player } = found;
     if (room.match?.phase === 'playing' || room.match?.phase === 'choosing') {
@@ -138,6 +140,9 @@ export function createRooms({ graceMs = 30000, getIceServers, maxRooms = 500 } =
       const found = find(token);
       if (!found) return { error: 'That room has ended.' };
       clearTimeout(found.player.grace);
+      if (found.player.connected && found.player.send !== send) {
+        found.player.send('replaced');
+      }
       found.player.send = send;
       found.player.connected = true;
       sync(found.room);

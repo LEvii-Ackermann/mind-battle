@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, Copy, LogOut, Share2 } from 'lucide-react';
 import Brand from './Brand.jsx';
 
@@ -14,7 +14,7 @@ function invitationUrl(code) {
   return url.toString();
 }
 
-export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChangeCode, onCreate, onJoin, onBack }) {
+export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChangeCode, onCreate, onJoin, onBack, disabled = false }) {
   return (
     <main className="app-screen focus-screen">
       <header className="top-bar">
@@ -50,7 +50,7 @@ export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChange
             type="button"
             className="btn-primary"
             style={{ width: '100%' }}
-            disabled={!lobbyName.trim()}
+            disabled={disabled || !lobbyName.trim()}
             onClick={onCreate}
           >
             Create private room
@@ -80,7 +80,7 @@ export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChange
             type="button"
             className="btn-secondary"
             style={{ width: '100%' }}
-            disabled={!lobbyName.trim() || joinCode.length !== 6}
+            disabled={disabled || !lobbyName.trim() || joinCode.length !== 6}
             onClick={onJoin}
           >
             Join room
@@ -96,13 +96,19 @@ export function FriendEntry({ lobbyName, joinCode, error, onChangeName, onChange
 export function WaitingRoom({ code, players, onLeave }) {
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedInvite, setCopiedInvite] = useState(false);
+  const copyTimers = useRef({});
+
+  useEffect(() => () => {
+    Object.values(copyTimers.current).forEach(clearTimeout);
+  }, []);
 
   const invitation = invitationUrl(code);
 
   function copyCode() {
     navigator.clipboard?.writeText(code).catch(() => {});
     setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 1800);
+    clearTimeout(copyTimers.current.code);
+    copyTimers.current.code = setTimeout(() => setCopiedCode(false), 1800);
   }
 
   function shareInvite() {
@@ -111,7 +117,8 @@ export function WaitingRoom({ code, players, onLeave }) {
     } else {
       navigator.clipboard?.writeText(invitation).catch(() => {});
       setCopiedInvite(true);
-      setTimeout(() => setCopiedInvite(false), 1800);
+      clearTimeout(copyTimers.current.invite);
+      copyTimers.current.invite = setTimeout(() => setCopiedInvite(false), 1800);
     }
   }
 
@@ -195,7 +202,7 @@ export function WaitingRoom({ code, players, onLeave }) {
   );
 }
 
-export function ConnectingScreen({ onBack }) {
+export function ConnectingScreen({ onBack, title = 'Joining room…', message = 'Establishing a connection to the match server.' }) {
   return (
     <main className="app-screen focus-screen">
       <header className="top-bar">
@@ -215,9 +222,9 @@ export function ConnectingScreen({ onBack }) {
             ))}
           </div>
           <p className="eyebrow">Connecting</p>
-          <h1>Joining room…</h1>
+          <h1>{title}</h1>
           <p className="focus-subtitle" style={{ marginBottom: 0 }}>
-            Establishing a connection to the match server.
+            {message}
           </p>
         </section>
       </div>
